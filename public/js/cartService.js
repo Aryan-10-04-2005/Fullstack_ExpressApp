@@ -24,14 +24,18 @@ export function addBtnListeners() {
 }
 
 export async function updateCartIcon() {
+  const cartBanner = document.getElementById('cart-banner')
+  if (!cartBanner) return
+
   try {
     const res = await fetch('/api/cart/cart-count')
+    if (!res.ok) return
     const obj = await res.json()
-    const totalItems = obj.totalItems
+    const totalItems = obj.totalItems || 0
 
-    document.getElementById('cart-banner').innerHTML =
+    cartBanner.innerHTML =
       totalItems > 0
-        ? `<a href="/cart.html"><img src="images/cart.png" alt="cart">${totalItems}</a>`
+        ? `<img src="images/cart.png" alt="cart"><span>${totalItems}</span>`
         : ''
   } catch (err) {
     console.error('Error updating cart icon:', err)
